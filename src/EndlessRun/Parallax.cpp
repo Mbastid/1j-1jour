@@ -6,14 +6,18 @@
 void Parallax::Init(float speed, float loopWidth)
 {
     mSpeed = speed;
-    mLoopWidth = loopWidth;
 
-    if (GetSprite())
-    {
-        mOffsetX = GetSprite()->getPosition().x;
-        mStartY = GetSprite()->getPosition().y;
-        mOffsetX = mStartX;
-    }
+    if (!GetSprite())
+        return;
+
+    mStartX = GetSprite()->getPosition().x;
+    mStartY = GetSprite()->getPosition().y;
+    mOffsetX = mStartX;
+
+    if (loopWidth > 0.f)
+        mLoopWidth = loopWidth;
+    else
+        mLoopWidth = GetSprite()->getGlobalBounds().width;
 }
 
 void Parallax::OnUpdate()
@@ -25,8 +29,8 @@ void Parallax::OnUpdate()
 
     if (mLoopWidth > 0.f)
     {
-        while (mOffsetX <= mStartX - mLoopWidth)
-            mOffsetX += mLoopWidth;
+        while (mOffsetX <= -mLoopWidth)
+            mOffsetX += mLoopWidth * 2.f;
     }
 
     GetSprite()->setPosition(mOffsetX, mStartY);
@@ -35,3 +39,4 @@ void Parallax::OnUpdate()
 void Parallax::OnDestroy()
 {
 }
+

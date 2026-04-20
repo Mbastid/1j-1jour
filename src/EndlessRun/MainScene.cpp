@@ -11,10 +11,17 @@
 void MainScene::OnInitialize()
 {
 	m_Background = CreateSprite<Parallax>(1920, 1080, "../../../res/Assets/Background.png", nullptr);
-	m_Background->Init(2.f, 1920.f);
+	
 	m_Background2 = CreateSprite<Parallax>(1920, 1080, "../../../res/Assets/Background.png", nullptr);
-	m_Background2->Init(2.f, 1920.f);
+	
+	m_Background->GetSprite()->setPosition(0.f, 0.f);
 
+	float width = m_Background->GetSprite()->getGlobalBounds().width;
+	m_Background2->GetSprite()->setPosition(width, 0.f);
+	
+	m_Background->Init(2.f, 1920.f);
+	m_Background2->Init(2.f, 3840.f);
+	
 
 	m_Player = CreateRectangle<Player>(100, 200, sf::Color::Blue, new AABBCollider(100, 200));
 	m_Player->SetPosition(200, 750);
