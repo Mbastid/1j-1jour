@@ -10,6 +10,12 @@
 
 void MainScene::OnInitialize()
 {
+	m_Background = CreateSprite<Parallax>(1920, 1080, "../../../res/Assets/Background.png", nullptr);
+	m_Background->Init(2.f, 1920.f);
+	m_Background2 = CreateSprite<Parallax>(1920, 1080, "../../../res/Assets/Background.png", nullptr);
+	m_Background2->Init(2.f, 1920.f);
+
+
 	m_Player = CreateRectangle<Player>(100, 200, sf::Color::Blue, new AABBCollider(100, 200));
 	m_Player->SetPosition(200, 750);
 	m_Player->SetSpeed(0);
@@ -22,7 +28,7 @@ void MainScene::OnInitialize()
 	entity->SetRigidBody(true);
 	entity->SetPosition(0, 850);
 	
-
+	
 }
 
 void MainScene::OnEvent(const sf::Event& event)

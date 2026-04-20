@@ -1,6 +1,6 @@
 #pragma once
 #include "Scene.h"
-//#include "Parallaxe.h"
+#include "Parallax.h"
 #include "Player.h"
 
 
@@ -8,6 +8,8 @@ class MainScene : public Scene
 {private:
 
 	Player* m_Player;
+	Parallax* m_Background;
+	Parallax* m_Background2;
 
 public:
 

@@ -8,19 +8,14 @@ class Parallax : public Entity
 {
 private:
 
-    sf::Vector2f mPreviousPlayerPos;
-
     float mOffsetX = 0.f;
-    float mGap = 3.0f;
-
-    Player* mPlayer = nullptr;
-    MainScene* mActualScene = nullptr;
-
-    bool mInitialized = false;
-
+    float mSpeed = 2.f;
+    float mLoopWidth = 0.f;
+    float mStartY = 0.f;
+    float mStartX = 0.f;
 public:
 
-    void Init(MainScene* scene, float gap = 3.0f);
+    void Init(float speed = 2.f, float loopWidth = 0.f);
 
     void OnUpdate() override;
 

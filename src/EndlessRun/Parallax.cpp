@@ -3,46 +3,33 @@
 #include "MainScene.h"
 #include "GameManager.h"
 
-void Parallax::Init(MainScene* scene, float gap)
+void Parallax::Init(float speed, float loopWidth)
 {
-    mPlayer = scene->GetPlayer();
-    mActualScene = scene;
-    mGap = gap;
+    mSpeed = speed;
+    mLoopWidth = loopWidth;
 
-    if (mPlayer != nullptr)
+    if (GetSprite())
     {
-        mPreviousPlayerPos = mPlayer->GetPosition();
-        mInitialized = true;
+        mOffsetX = GetSprite()->getPosition().x;
+        mStartY = GetSprite()->getPosition().y;
+        mOffsetX = mStartX;
     }
-
 }
 
 void Parallax::OnUpdate()
 {
-
-    if (!mActualScene) return;
-
-    if (!mPlayer)
-    {
-        mPlayer = mActualScene->GetPlayer();
-        mPreviousPlayerPos = mPlayer->GetPosition();
+    if (!GetSprite())
         return;
+
+    mOffsetX -= mSpeed;
+
+    if (mLoopWidth > 0.f)
+    {
+        while (mOffsetX <= mStartX - mLoopWidth)
+            mOffsetX += mLoopWidth;
     }
-    if (!mInitialized || !mPlayer) return;
 
-    sf::Vector2f currentPos = mPlayer->GetPosition();
-
-    float deltaX = currentPos.x - mPreviousPlayerPos.x;
-
-    mOffsetX -= deltaX / mGap;
-
-    float width = (float)mActualScene->GetWindowWidth();
-    while (mOffsetX >= width)  mOffsetX -= width;
-    while (mOffsetX < 0.f)    mOffsetX += width;
-
-    mTransformable->setPosition(mOffsetX, mTransformable->getPosition().y);
-
-    mPreviousPlayerPos = currentPos;
+    GetSprite()->setPosition(mOffsetX, mStartY);
 }
 
 void Parallax::OnDestroy()
