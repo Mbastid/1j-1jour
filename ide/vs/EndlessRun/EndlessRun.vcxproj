@@ -13,7 +13,7 @@
     <PropertyGroup Label="Globals">
         <VCProjectVersion>17.0</VCProjectVersion>
         <Keyword>Win32Proj</Keyword>
-        <ProjectGuid>{6DDF6133-EB67-434B-B9E2-3AB4D124DEA1}</ProjectGuid>
+        <ProjectGuid>{332D4435-87EA-4E32-A7D6-D615E217B32E}</ProjectGuid>
         <RootNamespace>EndlessRun</RootNamespace>
         <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
     </PropertyGroup>
@@ -63,16 +63,18 @@
         <ClCompile>
             <WarningLevel>Level3</WarningLevel>
             <SDLCheck>true</SDLCheck>
-            <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+            <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions);SFML_STATIC</PreprocessorDefinitions>
             <ConformanceMode>true</ConformanceMode>
-            <PrecompiledHeader>Use</PrecompiledHeader>
+            <PrecompiledHeader>NotUsing</PrecompiledHeader>
             <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
             <LanguageStandard>stdcpp20</LanguageStandard>
+            <AdditionalIncludeDirectories>$(SolutionDir)../../SFML-2.5.1/include; $(SolutionDir)../../src/LightEngine</AdditionalIncludeDirectories>
         </ClCompile>
         <Link>
             <SubSystem>Console</SubSystem>
             <GenerateDebugInformation>true</GenerateDebugInformation>
-            <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+            <AdditionalLibraryDirectories>$(SolutionDir)../../SFML-2.5.1/lib; $(SolutionDir)../../ide/vs/LightEngine/Build/Debug</AdditionalLibraryDirectories>
+            <AdditionalDependencies>sfml-graphics-s-d.lib;sfml-window-s-d.lib;sfml-audio-s-d.lib;sfml-system-s-d.lib;opengl32.lib;glu32.lib;gdi32.lib;winmm.lib;dwmapi.lib;freetype.lib;openal32.lib;flac.lib;vorbisenc.lib;vorbisfile.lib;vorbis.lib;ogg.lib;LightEngine.lib;%(AdditionalDependencies)</AdditionalDependencies>
         </Link>
     </ItemDefinitionGroup>
     <ItemDefinitionGroup Condition="&apos;$(Configuration)|$(Platform)&apos;==&apos;Release|x64&apos;">
@@ -93,14 +95,20 @@
     </ItemDefinitionGroup>
     <ItemGroup>
         <ClCompile Include="..\..\..\src\EndlessRun\main.cpp"/>
+        <ClCompile Include="..\..\..\src\EndlessRun\MainScene.cpp"/>
+        <ClCompile Include="..\..\..\src\EndlessRun\Parallax.cpp"/>
         <ClCompile Include="..\..\..\src\EndlessRun\pch.cpp">
             <PrecompiledHeader Condition="&apos;$(Configuration)|$(Platform)&apos;==&apos;Debug|x64&apos;">Create</PrecompiledHeader>
             <PrecompiledHeader Condition="&apos;$(Configuration)|$(Platform)&apos;==&apos;Release|x64&apos;">Create</PrecompiledHeader>
         </ClCompile>
+        <ClCompile Include="..\..\..\src\EndlessRun\Player.cpp"/>
     </ItemGroup>
     <ItemGroup>
         <ClInclude Include="..\..\..\src\EndlessRun\main.h"/>
+        <ClInclude Include="..\..\..\src\EndlessRun\MainScene.h"/>
+        <ClInclude Include="..\..\..\src\EndlessRun\Parallax.h"/>
         <ClInclude Include="..\..\..\src\EndlessRun\pch.h"/>
+        <ClInclude Include="..\..\..\src\EndlessRun\Player.h"/>
         <ClInclude Include="..\..\..\src\EndlessRun\resource.h"/>
     </ItemGroup>
     <ItemGroup>

@@ -1,0 +1,47 @@
+#include "MainScene.h"
+#include "Player.h"
+
+#include "AABBCollider.h"
+
+#include "Utils.h"
+#include "Debug.h"
+#include <iostream>
+#include <SFML/Graphics/RectangleShape.hpp>
+
+void MainScene::OnInitialize()
+{
+	m_Player = CreateRectangle<Player>(100, 200, sf::Color::Blue, new AABBCollider(100, 200));
+	m_Player->SetPosition(200, 750);
+	m_Player->SetSpeed(0);
+	m_Player->SetRigidBody(true);
+	m_Player->SetGravityStrength(5000.f);
+	m_Player->SetJumpStrength(1800.f);
+
+	Entity* entity = CreateRectangle<Entity>(3900, 100, sf::Color::White, new AABBCollider(3900, 100));
+	entity->SetStatic(true);
+	entity->SetRigidBody(true);
+	entity->SetPosition(0, 850);
+	
+
+}
+
+void MainScene::OnEvent(const sf::Event& event)
+{
+	if (event.type == sf::Event::KeyPressed)
+	{
+
+		if (event.key.code == sf::Keyboard::Space && m_Player->GetNbJump() > 0)
+		{
+			//std::cout << "espace est pressé" << std::endl;
+			/*jump = true;*/
+			m_Player->Jump();
+			m_Player->DecreaseJump();
+
+		}
+	}
+}
+
+void MainScene::OnUpdate() 
+{
+
+}
