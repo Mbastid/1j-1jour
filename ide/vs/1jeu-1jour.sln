@@ -1,0 +1,39 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.30319.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "EndlessRun", "EndlessRun\EndlessRun.vcxproj", "{6DDF6133-EB67-434B-B9E2-3AB4D124DEA1}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "LightEngine", "LightEngine\LightEngine.vcxproj", "{FF53AC83-C174-4FB0-8B86-9A7BFB7E9393}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6DDF6133-EB67-434B-B9E2-3AB4D124DEA1}.Debug|x64.ActiveCfg = Debug|x64
+		{6DDF6133-EB67-434B-B9E2-3AB4D124DEA1}.Debug|x64.Build.0 = Debug|x64
+		{6DDF6133-EB67-434B-B9E2-3AB4D124DEA1}.Release|x64.ActiveCfg = Release|x64
+		{6DDF6133-EB67-434B-B9E2-3AB4D124DEA1}.Release|x64.Build.0 = Release|x64
+		{FF53AC83-C174-4FB0-8B86-9A7BFB7E9393}.Debug|x64.ActiveCfg = Debug|x64
+		{FF53AC83-C174-4FB0-8B86-9A7BFB7E9393}.Debug|x64.Build.0 = Debug|x64
+		{FF53AC83-C174-4FB0-8B86-9A7BFB7E9393}.Release|x64.ActiveCfg = Release|x64
+		{FF53AC83-C174-4FB0-8B86-9A7BFB7E9393}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {580AA8AE-6D1E-477B-AAC2-9804C228E998}
+	EndGlobalSection
+EndGlobal
