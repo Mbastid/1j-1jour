@@ -23,17 +23,17 @@ void MainScene::OnInitialize()
 	m_Background2->Init(2.f, 3840.f);
 	
 
-	m_Player = CreateRectangle<Player>(100, 200, sf::Color::Blue, new AABBCollider(100, 200));
+	m_Player = CreateSprite<Player>(100, 200, "../../../res/Assets/Run.png", new AABBCollider(100, 200));
 	m_Player->SetPosition(200, 750);
 	m_Player->SetSpeed(0);
 	m_Player->SetRigidBody(true);
 	m_Player->SetGravityStrength(5000.f);
 	m_Player->SetJumpStrength(1800.f);
 
-	Entity* entity = CreateRectangle<Entity>(3900, 100, sf::Color::White, new AABBCollider(3900, 100));
+	Entity* entity = CreateRectangle<Entity>(3900, 100, sf::Color::Transparent, new AABBCollider(3900, 100));
 	entity->SetStatic(true);
 	entity->SetRigidBody(true);
-	entity->SetPosition(0, 850);
+	entity->SetPosition(0, 950);
 	
 	
 }
