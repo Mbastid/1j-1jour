@@ -27,16 +27,16 @@ void MainScene::OnInitialize()
 	
 
 	m_Player = CreateSprite<Player>(195, 183, "../../../res/Assets/tile000.png", new AABBCollider(195, 183));
-	m_Player->SetPosition(200, 750);
+	m_Player->SetPosition(200, 570);
 	m_Player->SetSpeed(0);
 	m_Player->SetRigidBody(true);
-	m_Player->SetGravityStrength(5000.f);
-	m_Player->SetJumpStrength(1800.f);
+	m_Player->SetGravityStrength(3000.f);
+	m_Player->SetJumpStrength(1500.f);
 
 	Entity* entity = CreateRectangle<Entity>(3900, 100, sf::Color::Transparent, new AABBCollider(3900, 100));
 	entity->SetStatic(true);
 	entity->SetRigidBody(true);
-	entity->SetPosition(0, 950);
+	entity->SetPosition(0, 770);
 	
 	
 }
@@ -55,6 +55,7 @@ void MainScene::OnEvent(const sf::Event& event)
 
 		}
 	}
+
 }
 
 void MainScene::OnUpdate() 
@@ -70,19 +71,26 @@ void MainScene::OnUpdate()
 
 		if (type == 0) 
 		{
-			ennemy = CreateSprite<Ennemy>(192, 192, "../../../res/Assets/red_totem014.png", new AABBCollider(192,192));
-			ennemy->SetPosition(1804, 718);
+			ennemy = CreateSprite<Ennemy>(192, 192, "../../../res/Assets/red_totem014.png", new AABBCollider(105,141));
+			ennemy->SetPosition(1804, 528);
 			
 		}
 			
 		else 
 		{
-			ennemy = CreateSprite<Ennemy>(192, 192, "../../../res/Assets/blue_totem014.png", new AABBCollider(192, 192));
-			ennemy->SetPosition(1804, 818);
+			ennemy = CreateSprite<Ennemy>(192, 192, "../../../res/Assets/blue_totem014.png", new AABBCollider(105, 141));
+			ennemy->SetPosition(1804, 628);
 			
+		
 		}
-			
-	
+		ennemy->SetTag(2);
+		ennemy->SetRigidBody(false);
+		ennemy->SetDirection(-1, 0, 500.f);
+	}
+
+	if (m_Player->GetLife() <= 0) 
+	{
+		sf::Event::Closed;
 	}
 
 }

@@ -21,6 +21,8 @@ public:
 	void OnCollision(Entity* pOther, CollidingSide collidingSide) override;
 
 	int GetNbJump() { return nb_Jump; }
+	int GetLife() { return life; }
+
 	void takeDamage() { life -= 1; }
 
 	void OnInitialize() override;

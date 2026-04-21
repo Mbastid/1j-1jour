@@ -20,6 +20,12 @@ void Player::OnCollision(Entity* pOther, CollidingSide collidingSide)
 	{
 		mYVelocity = 0.f;
 		nb_Jump = 2;
+		if(pOther->IsTag(2)) {
+			takeDamage();
+		}
 	}	
-
+	else if (collidingSide == Right || pOther->IsTag(2)) 
+	{
+		takeDamage();
+	}
 }
