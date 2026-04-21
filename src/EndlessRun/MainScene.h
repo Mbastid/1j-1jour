@@ -11,9 +11,13 @@ class MainScene : public Scene
 	Parallax* m_Background;
 	Parallax* m_Background2;
 
+	float spawnTimer;
+
 public:
 
 	Player* GetPlayer() { return m_Player; }
+
+
 
 	void OnInitialize() override;
 	void OnEvent(const sf::Event& event) override;

@@ -13,7 +13,7 @@
     <PropertyGroup Label="Globals">
         <VCProjectVersion>17.0</VCProjectVersion>
         <Keyword>Win32Proj</Keyword>
-        <ProjectGuid>{1DA8C5F8-65CA-442E-9E23-DFE0DA8E16B3}</ProjectGuid>
+        <ProjectGuid>{C3C7AA1A-29B4-4285-8030-780A6C9B7348}</ProjectGuid>
         <RootNamespace>EndlessRun</RootNamespace>
         <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
     </PropertyGroup>
@@ -94,6 +94,7 @@
         </Link>
     </ItemDefinitionGroup>
     <ItemGroup>
+        <ClCompile Include="..\..\..\src\EndlessRun\Ennemy.cpp"/>
         <ClCompile Include="..\..\..\src\EndlessRun\main.cpp"/>
         <ClCompile Include="..\..\..\src\EndlessRun\MainScene.cpp"/>
         <ClCompile Include="..\..\..\src\EndlessRun\Parallax.cpp"/>
@@ -104,6 +105,7 @@
         <ClCompile Include="..\..\..\src\EndlessRun\Player.cpp"/>
     </ItemGroup>
     <ItemGroup>
+        <ClInclude Include="..\..\..\src\EndlessRun\Ennemy.h"/>
         <ClInclude Include="..\..\..\src\EndlessRun\main.h"/>
         <ClInclude Include="..\..\..\src\EndlessRun\MainScene.h"/>
         <ClInclude Include="..\..\..\src\EndlessRun\Parallax.h"/>

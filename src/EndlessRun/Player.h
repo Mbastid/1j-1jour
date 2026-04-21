@@ -8,11 +8,10 @@ private:
 	int life = 2;
 	int nb_Jump = 2;
 
-	int currentFrame = 0;
-	int frameWidth = 32;
-	int frameHeight = 32;
-	int frameCount = 6;
+	std::vector<sf::Texture> frames;
+	sf::Sprite sprite;
 
+	int currentFrame = 0;
 	float animationTimer = 0.f;
 	float frameDuration = 0.12f;
 

@@ -2,19 +2,22 @@
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
     <ItemGroup>
         <Filter Include="header">
-            <UniqueIdentifier>{7CEC7EB1-719A-4582-9D3F-BF65D2122ED5}</UniqueIdentifier>
+            <UniqueIdentifier>{7EA53068-E5E8-44D0-97CE-CF42061B82CC}</UniqueIdentifier>
             <Extensions>h;hpp</Extensions>
         </Filter>
         <Filter Include="resource">
-            <UniqueIdentifier>{48F1AD6F-7E7E-4522-AB1E-E2BBE8461A93}</UniqueIdentifier>
+            <UniqueIdentifier>{161A8922-957F-4525-9903-820FB739CBB4}</UniqueIdentifier>
             <Extensions>hlsl;jpg;jpeg;png;wav;mp3;ico;dds;rc;obj</Extensions>
         </Filter>
         <Filter Include="source">
-            <UniqueIdentifier>{BA57C605-05BE-49B7-9CF8-C59E41211F5A}</UniqueIdentifier>
+            <UniqueIdentifier>{0C850875-A2A2-4CC5-8ED6-1433CA21524B}</UniqueIdentifier>
             <Extensions>cpp;c</Extensions>
         </Filter>
     </ItemGroup>
     <ItemGroup>
+        <ClCompile Include="..\..\..\src\EndlessRun\Ennemy.cpp">
+            <Filter>source</Filter>
+        </ClCompile>
         <ClCompile Include="..\..\..\src\EndlessRun\main.cpp">
             <Filter>source</Filter>
         </ClCompile>
@@ -30,6 +33,9 @@
         <ClCompile Include="..\..\..\src\EndlessRun\Player.cpp">
             <Filter>source</Filter>
         </ClCompile>
+        <ClInclude Include="..\..\..\src\EndlessRun\Ennemy.h">
+            <Filter>header</Filter>
+        </ClInclude>
         <ClInclude Include="..\..\..\src\EndlessRun\main.h">
             <Filter>header</Filter>
         </ClInclude>
