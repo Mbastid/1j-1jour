@@ -16,6 +16,8 @@ GameManager::GameManager()
 	mWindowWidth = -1;
 	mWindowHeight = -1;
 	mCamera = nullptr;
+
+
 }
 
 GameManager* GameManager::Get()
@@ -61,7 +63,15 @@ void GameManager::Run()
 		CreateWindow(1280, 720, "Default window");
 	}
 
+	bool fontLoaded = mFont.loadFromFile("../../../res/Hack-Regular.ttf");
+	_ASSERT(fontLoaded);
 
+	sf::Text text;
+	text.setFont(mFont);
+	text.setString("HELLO");
+	text.setCharacterSize(40);
+	text.setFillColor(sf::Color::White);
+	text.setPosition(100.f, 100.f);
 
 	_ASSERT(mpScene != nullptr);
 
@@ -139,12 +149,10 @@ void GameManager::Update()
 	}
 
 	//Camera
+
 	if (mCamera != nullptr)
 	{
 		mCamera->Update();
-
-		if (mCamera->GetView() != nullptr)
-			mpWindow->setView(*mCamera->GetView());
 	}
 
 	for (auto it = mEntitiesToDestroy.begin(); it != mEntitiesToDestroy.end(); ++it) 
@@ -223,22 +231,27 @@ void GameManager::FixedUpdate()
 
 void GameManager::Draw()
 {
+
 	mpWindow->clear(mClearColor);
-	
+
+	if (mCamera != nullptr && mCamera->GetView() != nullptr)
+		mpWindow->setView(*mCamera->GetView());
+
 	for (Entity* entity : mEntities)
 	{
 		if (entity->IsActive() == false)
 			continue;
 
 		if (sf::Shape* entityShape = entity->GetShape())
-		{
 			mpWindow->draw(*entityShape);
-		}
 		else if (sf::Sprite* entitySprite = entity->GetSprite())
 			mpWindow->draw(*entitySprite);
 	}
-	
+
+	mpWindow->setView(mpWindow->getDefaultView());
 	Debug::Get()->Draw(mpWindow);
 
 	mpWindow->display();
- }
+
+
+}

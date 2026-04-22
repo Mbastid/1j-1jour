@@ -72,6 +72,8 @@ public:
 	sf::Shape* GetShape();
 	sf::Sprite* GetSprite() { return (sf::Sprite*)mDrawable; }
 	Collider* GetCollider() { return mCollider; }
+	sf::Vector2f& GetDirection() { return mDirection; }
+	float GetSpeed() { return mSpeed; }
 
 	bool IsTag(int tag) const { return mTag == tag; }
     Entity::CollidingSide IsColliding(Entity* other) const;

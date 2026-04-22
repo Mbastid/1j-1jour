@@ -35,6 +35,7 @@ void Debug::Draw(sf::RenderWindow* pRenderWindow)
 	}
 
 	mCircles.clear();
+
 }
 
 void Debug::DrawLine(float x1, float y1, float x2, float y2, const sf::Color& color)
@@ -88,7 +89,7 @@ void Debug::DrawText(float x, float y, const std::string& text, float ratioX, fl
 	sfText.setPosition(x, y);
 
 	const sf::FloatRect& bounds = sfText.getLocalBounds();
-	sfText.setOrigin(bounds.width * ratioX, bounds.height * ratioY);
+	sfText.setOrigin(bounds.left + bounds.width * ratioX,bounds.top + bounds.height * ratioY);
 
 	Debug::Get()->mTexts.push_back(sfText);
 }
