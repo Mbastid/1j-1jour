@@ -117,6 +117,7 @@ void MainScene::OnUpdate()
 		LevelCooldown -= 2.f;
 		for (int i = 0; i < m_Ennemies.size(); i++)
 		{
+			if (m_Ennemies[i]->GetSpeed() < 600.f)
 			m_Ennemies[i]->SetSpeed(m_Ennemies[i]->GetSpeed() * 1.5);
 		}
 		
@@ -126,56 +127,22 @@ void MainScene::OnUpdate()
 	for(int i = 0; i < m_Ennemies.size(); i++)
 	{
 
-
-		if (m_Ennemies[i]->GetPosition().x > 1920 && ReboundTimer >= 0.1f)
-		{
-			ReboundTimer -= 0.1f;
-			if (m_Ennemies[i]->GetPosition().y > 1080 || m_Ennemies[i]->GetPosition().y < 0)
-			{
-				m_Ennemies[i]->SetDirection(m_Ennemies[i]->GetDirection().x, m_Ennemies[i]->GetDirection().y *= -1, 200.f);
-			}
-			else
-			{
-				m_Ennemies[i]->SetDirection(m_Ennemies[i]->GetDirection().x *= -1, m_Ennemies[i]->GetDirection().y, 200.f);
-			}
+		if (m_Ennemies[i]->GetPosition().x < 25) {
+			m_Ennemies[i]->SetPosition(25, m_Ennemies[i]->GetPosition().y);
+			m_Ennemies[i]->SetDirection(m_Ennemies[i]->GetDirection().x * -1, m_Ennemies[i]->GetDirection().y);
 		}
-		else if (m_Ennemies[i]->GetPosition().x < 0 && ReboundTimer >= 0.1f)
-		{
-			ReboundTimer -= 0.1f;
-			if (m_Ennemies[i]->GetPosition().y > 1080 || m_Ennemies[i]->GetPosition().y < 0)
-			{
-				m_Ennemies[i]->SetDirection(m_Ennemies[i]->GetDirection().x, m_Ennemies[i]->GetDirection().y *= -1, 200.f);
-			}
-			else
-			{
-				m_Ennemies[i]->SetDirection(m_Ennemies[i]->GetDirection().x *= -1, m_Ennemies[i]->GetDirection().y, 200.f);
-			}
+		if (m_Ennemies[i]->GetPosition().x > 1920 - 25) {
+			m_Ennemies[i]->SetPosition(1920 - 25, m_Ennemies[i]->GetPosition().y);
+			m_Ennemies[i]->SetDirection(m_Ennemies[i]->GetDirection().x * -1, m_Ennemies[i]->GetDirection().y);
 		}
-		else if (m_Ennemies[i]->GetPosition().y > 1080 && ReboundTimer >= 0.1f)
-		{
-			ReboundTimer -= 0.1f;
-			if (m_Ennemies[i]->GetPosition().x > 1920 || m_Ennemies[i]->GetPosition().x < 0)
-			{
-				m_Ennemies[i]->SetDirection(m_Ennemies[i]->GetDirection().x *= -1, m_Ennemies[i]->GetDirection().y, 200.f);
-			}
-			else 
-			{
-				m_Ennemies[i]->SetDirection(m_Ennemies[i]->GetDirection().x, m_Ennemies[i]->GetDirection().y *= -1, 200.f);
-			}
+		if (m_Ennemies[i]->GetPosition().y < 25) {
+			m_Ennemies[i]->SetPosition(m_Ennemies[i]->GetPosition().x, 25);
+			m_Ennemies[i]->SetDirection(m_Ennemies[i]->GetDirection().x, m_Ennemies[i]->GetDirection().y * -1);
 		}
-		else if (m_Ennemies[i]->GetPosition().y < 0 && ReboundTimer >= 0.1f)
-		{
-			ReboundTimer -= 0.1f;
-			if (m_Ennemies[i]->GetPosition().x > 1920 || m_Ennemies[i]->GetPosition().x < 0)
-			{
-				m_Ennemies[i]->SetDirection(m_Ennemies[i]->GetDirection().x *= -1, m_Ennemies[i]->GetDirection().y, 200.f);
-			}
-			else
-			{
-				m_Ennemies[i]->SetDirection(m_Ennemies[i]->GetDirection().x, m_Ennemies[i]->GetDirection().y *= -1, 200.f);
-			}
+		if (m_Ennemies[i]->GetPosition().y > 1080 - 25) {
+			m_Ennemies[i]->SetPosition(m_Ennemies[i]->GetPosition().x,1080 - 25);
+			m_Ennemies[i]->SetDirection(m_Ennemies[i]->GetDirection().x, m_Ennemies[i]->GetDirection().y * -1);
 		}
-
 
 	}
 			
