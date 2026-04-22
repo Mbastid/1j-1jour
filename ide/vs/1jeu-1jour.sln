@@ -1,14 +1,14 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36603.0 d17.14
+VisualStudioVersion = 17.14.37111.16 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "EndlessRun", "EndlessRun\EndlessRun.vcxproj", "{3EBFEC65-542A-4C06-ADFB-C976B241C100}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "EndlessRun", "EndlessRun\EndlessRun.vcxproj", "{A8160A77-69CA-47CB-95D2-C904A0BE3E6B}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "LightEngine", "LightEngine\LightEngine.vcxproj", "{48055DD5-EC0B-40BE-A1CD-444699178EB5}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "LightEngine", "LightEngine\LightEngine.vcxproj", "{91E2451C-DDDA-4F11-9636-18D37D50F840}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Dodge_the_squares", "Dodge_the_squares\Dodge_the_squares.vcxproj", "{15B59F91-FB38-4EA0-9754-64C56A07586D}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Dodge_the_squares", "Dodge_the_squares\Dodge_the_squares.vcxproj", "{4F9D6FB9-0B60-4B31-BB73-2399F185E752}"
 	ProjectSection(ProjectDependencies) = postProject
-		{48055DD5-EC0B-40BE-A1CD-444699178EB5} = {48055DD5-EC0B-40BE-A1CD-444699178EB5}
+		{91E2451C-DDDA-4F11-9636-18D37D50F840} = {91E2451C-DDDA-4F11-9636-18D37D50F840}
 	EndProjectSection
 EndProject
 Global
@@ -17,23 +17,23 @@ Global
 		Release|x64 = Release|x64
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{3EBFEC65-542A-4C06-ADFB-C976B241C100}.Debug|x64.ActiveCfg = Debug|x64
-		{3EBFEC65-542A-4C06-ADFB-C976B241C100}.Debug|x64.Build.0 = Debug|x64
-		{3EBFEC65-542A-4C06-ADFB-C976B241C100}.Release|x64.ActiveCfg = Release|x64
-		{3EBFEC65-542A-4C06-ADFB-C976B241C100}.Release|x64.Build.0 = Release|x64
-		{48055DD5-EC0B-40BE-A1CD-444699178EB5}.Debug|x64.ActiveCfg = Debug|x64
-		{48055DD5-EC0B-40BE-A1CD-444699178EB5}.Debug|x64.Build.0 = Debug|x64
-		{48055DD5-EC0B-40BE-A1CD-444699178EB5}.Release|x64.ActiveCfg = Release|x64
-		{48055DD5-EC0B-40BE-A1CD-444699178EB5}.Release|x64.Build.0 = Release|x64
-		{15B59F91-FB38-4EA0-9754-64C56A07586D}.Debug|x64.ActiveCfg = Debug|x64
-		{15B59F91-FB38-4EA0-9754-64C56A07586D}.Debug|x64.Build.0 = Debug|x64
-		{15B59F91-FB38-4EA0-9754-64C56A07586D}.Release|x64.ActiveCfg = Release|x64
-		{15B59F91-FB38-4EA0-9754-64C56A07586D}.Release|x64.Build.0 = Release|x64
+		{A8160A77-69CA-47CB-95D2-C904A0BE3E6B}.Debug|x64.ActiveCfg = Debug|x64
+		{A8160A77-69CA-47CB-95D2-C904A0BE3E6B}.Debug|x64.Build.0 = Debug|x64
+		{A8160A77-69CA-47CB-95D2-C904A0BE3E6B}.Release|x64.ActiveCfg = Release|x64
+		{A8160A77-69CA-47CB-95D2-C904A0BE3E6B}.Release|x64.Build.0 = Release|x64
+		{91E2451C-DDDA-4F11-9636-18D37D50F840}.Debug|x64.ActiveCfg = Debug|x64
+		{91E2451C-DDDA-4F11-9636-18D37D50F840}.Debug|x64.Build.0 = Debug|x64
+		{91E2451C-DDDA-4F11-9636-18D37D50F840}.Release|x64.ActiveCfg = Release|x64
+		{91E2451C-DDDA-4F11-9636-18D37D50F840}.Release|x64.Build.0 = Release|x64
+		{4F9D6FB9-0B60-4B31-BB73-2399F185E752}.Debug|x64.ActiveCfg = Debug|x64
+		{4F9D6FB9-0B60-4B31-BB73-2399F185E752}.Debug|x64.Build.0 = Debug|x64
+		{4F9D6FB9-0B60-4B31-BB73-2399F185E752}.Release|x64.ActiveCfg = Release|x64
+		{4F9D6FB9-0B60-4B31-BB73-2399F185E752}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {87ABBAF1-A279-4ADA-8D8D-3309F443958B}
+		SolutionGuid = {073DD7BE-AAEF-4857-B692-540FED3E0540}
 	EndGlobalSection
 EndGlobal

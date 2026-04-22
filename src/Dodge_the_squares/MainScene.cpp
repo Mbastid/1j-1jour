@@ -13,7 +13,7 @@
 
 void MainScene::OnInitialize() 
 {
-	m_Player = CreateRectangle<Player>(50.f, 50.f, sf::Color::Green, new AABBCollider(50.f, 50.f));
+	m_Player = CreateSprite<Player>(30.f, 30.f, "../../../res/Assets/ship_2.png" , new AABBCollider(30.f, 30.f));
 	m_Player->SetPosition(GetWindowWidth() / 2.f, GetWindowHeight() / 2.f);
 	m_Player->SetRigidBody(true);
 
@@ -60,11 +60,12 @@ void MainScene::OnEvent(const sf::Event& event)
 void MainScene::OnUpdate()
 {
 
-	float seconds = m_clock.getElapsedTime().asSeconds();
+	seconds = m_clock.getElapsedTime().asSeconds();
 	LevelCooldown += GetDeltaTime();
-	int level = (int)(seconds / 30.f) + 1;
+	level = (int)(seconds / 30.f) + 1;
 	Debug::DrawText(10.f, 30.f, "Time : " + std::to_string(seconds), sf::Color::White);
 	Debug::DrawText(10.f, 50.f, "Level : " + std::to_string(level), sf::Color::White);
+	Debug::DrawText(10.f, 70.f, "Life : " + std::to_string(m_Player->GetLife()), sf::Color::White);
 
 	ReboundTimer += GetDeltaTime();
 
@@ -72,13 +73,13 @@ void MainScene::OnUpdate()
 
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::D))
 	{
-		m_Player->Right();
+		m_Player->MoveRight();
 
 
 	}
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Q))
 	{
-		m_Player->Left();
+		m_Player->MoveLeft();
 
 	}
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Z))
@@ -105,7 +106,7 @@ void MainScene::OnUpdate()
 		int randomDirectionY = (rand() % 2 == 0) ? 1 : -1;
 
 
-		Ennemy_Square* ennemy = CreateRectangle<Ennemy_Square>(50.f, 50.f, sf::Color::Magenta, new AABBCollider(50.f, 50.f));
+		Ennemy_Square* ennemy = CreateSprite<Ennemy_Square>(50.f, 50.f, "../../../res/Assets/meteor.png", new AABBCollider(50.f, 50.f));
 		ennemy->SetPosition(randomX, randomY);
 		ennemy->SetDirection(randomDirectionX, randomDirectionY, 100.f);
 		ennemy->SetRigidBody(true);
@@ -145,9 +146,42 @@ void MainScene::OnUpdate()
 		}
 
 	}
-			
-
 	
+	if (m_Player->GetLife() <= 0) 
+	{
+		Debug::DrawText(GetWindowWidth()/2, GetWindowHeight()/2, "GAME OVER", sf::Color::Red);
+
+		//RestartCooldown += GetDeltaTime();
+
+	/*	if (RestartCooldown > 5) 
+		{
+			ShouldRestart = true;
+		}*/
+	}
+
+	//if (ShouldRestart)
+	//{
+	//	RestartScene();
+	//}
 }
 	
+void MainScene::RestartScene()
+{
+	if (m_Player)
+	{
+		delete m_Player;
+		m_Player = nullptr;
+	}
 
+	for (Ennemy_Square* enemy : m_Ennemies)
+		delete enemy;
+
+	m_Ennemies.clear();
+
+	RestartCooldown = 0.f;
+	seconds = 0;
+	level = 0;
+	ShouldRestart = false;
+
+	OnInitialize();
+}

@@ -5,12 +5,12 @@
 class Player : public Entity 
 {
 private :
-	int life = 2;
+	int life = 3;
 
 public :
 
-	void Right() { SetDirection(1.f, 0.f,400); }	
-	void Left() { SetDirection(-1.f, 0.f,400); }
+	void MoveRight() { SetDirection(1.f, 0.f,400); }	
+	void MoveLeft() { SetDirection(-1.f, 0.f,400); }
 	void up() { SetDirection(0.f, -1.f,400); }
 	void down() { SetDirection(0.f, 1.f,400); }
 
