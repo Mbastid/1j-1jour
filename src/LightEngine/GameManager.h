@@ -30,10 +30,14 @@ public :
 	std::list<Entity*> mEntitiesToDestroy;
 	std::list<Entity*> mEntitiesToAdd;
 
+
+
+
 	sf::RenderWindow* mpWindow;
 	sf::Font mFont;
 
 	Scene* mpScene;
+	Scene* mpNextScene;
 	Camera* mCamera;
 
 	float mStartTimer = 0.f;
@@ -47,6 +51,7 @@ public :
 
 	sf::Color mClearColor;
 
+	
 
 private:
 	GameManager();
@@ -63,13 +68,17 @@ private:
 	
 
 public:
+	
 	~GameManager();
 	static GameManager* Get();
 
 	void CreateWindow(unsigned int width, unsigned int height, const char* title, int fpsLimit = 60, sf::Color clearColor = sf::Color::Black);
 
+
+
 	template<typename T>
 	void LaunchScene();
+
 
 	void StartTimer()
 	{
@@ -92,6 +101,7 @@ public:
 	}
 	sf::Font& GetFont() { return mFont; };
 	void NewText(sf::Font* font);
+
 
 	friend Debug;
 	friend Scene;

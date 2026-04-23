@@ -2,6 +2,8 @@
 #include "Scene.h"
 #include "Player.h"
 #include "Ennemy_Square.h"
+#include "Square_Shape.h"
+#include "MenuScene.h"
 
 class GameManager;
 
@@ -22,14 +24,14 @@ private:
 	bool ShouldRestart = false;
 
 	std::vector<Ennemy_Square*> m_Ennemies;
-	std::vector<Entity*> m_Shapes;
+	std::vector<Square_Shape*> m_Shapes;
 
 	sf::Clock m_clock;
 
 	GameManager* Gmanager;
 	sf::RenderWindow* m_window;
 
-	Entity* LifeShape;
+	
 
 public:
 

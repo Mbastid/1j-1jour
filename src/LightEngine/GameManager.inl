@@ -7,9 +7,18 @@ template<typename T>
 void GameManager::LaunchScene()
 {
 	static_assert(std::is_base_of<Scene, T>::value, "T must be derived from Scene");
-	_ASSERT(mpScene == nullptr);
+	/*_ASSERT(mpScene == nullptr);*/
+
+	if (mpScene != nullptr) 
+	{
+		delete mpScene;
+		mpScene = nullptr;
+	}
+		
 
 	T* newScene = new T();
+	if (!newScene)
+		return;
 	mpScene = newScene;
 
 	mpScene->SetGameManager(this);
@@ -17,3 +26,4 @@ void GameManager::LaunchScene()
 
 	Run();
 }
+

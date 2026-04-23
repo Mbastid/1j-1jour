@@ -53,6 +53,9 @@ void GameManager::CreateWindow(unsigned int width, unsigned int height, const ch
 
 	mClearColor = clearColor;
 }
+
+
+
 float timer = 0.0f;
 int FPS = 0;
 void GameManager::Run()
@@ -255,3 +258,5 @@ void GameManager::Draw()
 
 
 }
+
+

@@ -11,6 +11,7 @@
 #include "GameManager.h"
 #include <SFML/Graphics.hpp>
 #include <math.h>
+#include "ShopScene.h"
 
 
 
@@ -20,7 +21,6 @@ void MainScene::OnInitialize()
 	m_Player->SetPosition(GetWindowWidth() / 2.f, GetWindowHeight() / 2.f);
 	m_Player->SetRigidBody(false);
 	m_Player->SetDamage(1);
-	m_Player->SetLife(10);
 
 	m_clock.restart().asSeconds();
 
@@ -43,15 +43,22 @@ void MainScene::OnEvent(const sf::Event& event)
 
 void MainScene::OnUpdate()
 {
+	if (seconds >= 10)
+	{
+		m_window->clear();
+		m_window->setMouseCursorVisible(true);
+		Gmanager->Get()->LaunchScene<ShopScene>();
+		
+	}
 
-
-
-	
 	m_window->setMouseCursorVisible(false);
 
 	seconds = m_clock.getElapsedTime().asSeconds();
 	Debug::DrawText(10.f, 30.f, "Time : " + std::to_string(seconds), sf::Color::White);
-	Debug::DrawText(10.f, 70.f, "Life : " + std::to_string(m_Player->GetLife()), sf::Color::White);
+	Debug::DrawText(10.f, 70.f, "Life : " + std::to_string(m_Player->Get().GetLife()), sf::Color::White);
+	Debug::DrawText(10.f, 110.f, "Coins : " + std::to_string(m_Player->Get().GetMoney()), sf::Color::White);
+	Debug::DrawText(10.f, 150.f, "Damage : " + std::to_string(m_Player->Get().GetDamage()), sf::Color::White);
+
 
 
 	
@@ -73,16 +80,14 @@ void MainScene::OnUpdate()
 		int randomDirectionY = (rand() % 2 == 0) ? 1 : -1;
 
 
-		LifeShape = CreateRectangle<Entity>(50.f, 50.f, sf::Color::Red, nullptr);
-		Ennemy_Square* ennemy = CreateTransparentRectangle<Ennemy_Square>(50.f, 50.f, sf::Color::Red, new AABBCollider(50.f, 50.f));
+		
+		Ennemy_Square* ennemy = CreateRectangle<Ennemy_Square>(50.f, 50.f, sf::Color::Red, new AABBCollider(50.f, 50.f));
 		ennemy->SetPosition(randomX, randomY);
-		LifeShape->SetPosition(randomX, randomY);
 		ennemy->SetLife(50);
 		ennemy->SetDirection(randomDirectionX, randomDirectionY, 100.f);
-		LifeShape->SetDirection(randomDirectionX, randomDirectionY,100.f);
 		ennemy->SetRigidBody(true);
 		m_Ennemies.push_back(ennemy);
-		m_Shapes.push_back(LifeShape);
+		
 
 	}
 
@@ -112,42 +117,55 @@ void MainScene::OnUpdate()
 		Debug::DrawText(m_Ennemies[i]->GetPosition().x - 10, m_Ennemies[i]->GetPosition().y - 5 ,std::to_string(m_Ennemies[i]->GetLife()), sf::Color::White);
 
 
+
 		if(m_Ennemies[i]->GetLife() <= 0)
 		{
 			m_Ennemies[i]->Destroy();
 			m_Ennemies.erase(m_Ennemies.begin() + i);
+			continue;
 		}
 
 		if(m_Player->GetShape()->getGlobalBounds().intersects(m_Ennemies[i]->GetShape()->getGlobalBounds()) && m_Player->IsAttacking() == true)
 		{
-			m_Ennemies[i]->takeDamage(m_Player->GetDamage());
+			m_Ennemies[i]->takeDamage(m_Player->Get().GetDamage());
 			m_Player->unClick();
 		}
+
+		if (m_Ennemies[i]->GetLife() <= 0) 
+		{
+			m_Player->addMoney(10);
+		}
+
+		for (int j = 0; j < m_Shapes.size(); j++)
+		{
+			if (m_Shapes[j]->GetPosition().x < 25) {
+				m_Shapes[j]->SetPosition(25, m_Shapes[j]->GetPosition().y);
+				m_Shapes[j]->SetDirection(m_Shapes[j]->GetDirection().x * -1, m_Shapes[j]->GetDirection().y);
+			}
+			if (m_Shapes[j]->GetPosition().x > 1920 - 25) {
+				m_Shapes[j]->SetPosition(1920 - 25, m_Shapes[j]->GetPosition().y);
+				m_Shapes[j]->SetDirection(m_Shapes[j]->GetDirection().x * -1, m_Shapes[j]->GetDirection().y);
+			}
+			if (m_Shapes[j]->GetPosition().y < 25) {
+				m_Shapes[j]->SetPosition(m_Shapes[j]->GetPosition().x, 25);
+				m_Shapes[j]->SetDirection(m_Shapes[j]->GetDirection().x, m_Shapes[j]->GetDirection().y * -1);
+			}
+			if (m_Shapes[j]->GetPosition().y > 1080 - 25) {
+				m_Shapes[j]->SetPosition(m_Shapes[j]->GetPosition().x, 1080 - 25);
+				m_Shapes[j]->SetDirection(m_Shapes[j]->GetDirection().x, m_Shapes[j]->GetDirection().y * -1);
+			}
+
+			m_Shapes[i]->SetPosition(m_Ennemies[i]->GetPosition().x, m_Ennemies[i]->GetPosition().y);
+
+		}
+
 	}
 
-	for (int i = 0; i < m_Shapes.size(); i++)
-	{
-		if (m_Shapes[i]->GetPosition().x < 25) {
-			m_Shapes[i]->SetPosition(25, m_Shapes[i]->GetPosition().y);
-			m_Shapes[i]->SetDirection(m_Shapes[i]->GetDirection().x * -1, m_Shapes[i]->GetDirection().y);
-		}
-		if (m_Shapes[i]->GetPosition().x > 1920 - 25) {
-			m_Shapes[i]->SetPosition(1920 - 25, m_Shapes[i]->GetPosition().y);
-			m_Shapes[i]->SetDirection(m_Shapes[i]->GetDirection().x * -1, m_Shapes[i]->GetDirection().y);
-		}
-		if (m_Shapes[i]->GetPosition().y < 25) {
-			m_Shapes[i]->SetPosition(m_Shapes[i]->GetPosition().x, 25);
-			m_Shapes[i]->SetDirection(m_Shapes[i]->GetDirection().x, m_Shapes[i]->GetDirection().y * -1);
-		}
-		if (m_Shapes[i]->GetPosition().y > 1080 - 25) {
-			m_Shapes[i]->SetPosition(m_Shapes[i]->GetPosition().x, 1080 - 25);
-			m_Shapes[i]->SetDirection(m_Shapes[i]->GetDirection().x, m_Shapes[i]->GetDirection().y * -1);
-		}
-	}
+
 	
 	if (m_Player->GetLife() <= 0) 
 	{
-
+		Gmanager->LaunchScene<MenuScene>();
 	}
 
 }

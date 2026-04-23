@@ -13,7 +13,7 @@
     <PropertyGroup Label="Globals">
         <VCProjectVersion>17.0</VCProjectVersion>
         <Keyword>Win32Proj</Keyword>
-        <ProjectGuid>{5C317946-88CF-4D1E-9302-1F99790185D7}</ProjectGuid>
+        <ProjectGuid>{C600F251-3C5A-464B-AEB5-63CD683B7D63}</ProjectGuid>
         <RootNamespace>clicker</RootNamespace>
         <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
     </PropertyGroup>
@@ -97,19 +97,25 @@
         <ClCompile Include="..\..\..\src\clicker\Ennemy_Square.cpp"/>
         <ClCompile Include="..\..\..\src\clicker\main.cpp"/>
         <ClCompile Include="..\..\..\src\clicker\MainScene.cpp"/>
+        <ClCompile Include="..\..\..\src\clicker\MenuScene.cpp"/>
         <ClCompile Include="..\..\..\src\clicker\pch.cpp">
             <PrecompiledHeader Condition="&apos;$(Configuration)|$(Platform)&apos;==&apos;Debug|x64&apos;">Create</PrecompiledHeader>
             <PrecompiledHeader Condition="&apos;$(Configuration)|$(Platform)&apos;==&apos;Release|x64&apos;">Create</PrecompiledHeader>
         </ClCompile>
         <ClCompile Include="..\..\..\src\clicker\Player.cpp"/>
+        <ClCompile Include="..\..\..\src\clicker\ShopScene.cpp"/>
+        <ClCompile Include="..\..\..\src\clicker\Square_Shape.cpp"/>
     </ItemGroup>
     <ItemGroup>
         <ClInclude Include="..\..\..\src\clicker\Ennemy_Square.h"/>
         <ClInclude Include="..\..\..\src\clicker\main.h"/>
         <ClInclude Include="..\..\..\src\clicker\MainScene.h"/>
+        <ClInclude Include="..\..\..\src\clicker\MenuScene.h"/>
         <ClInclude Include="..\..\..\src\clicker\pch.h"/>
         <ClInclude Include="..\..\..\src\clicker\Player.h"/>
         <ClInclude Include="..\..\..\src\clicker\resource.h"/>
+        <ClInclude Include="..\..\..\src\clicker\ShopScene.h"/>
+        <ClInclude Include="..\..\..\src\clicker\Square_Shape.h"/>
     </ItemGroup>
     <ItemGroup>
         <None Include="..\..\..\src\clicker\app.ico"/>

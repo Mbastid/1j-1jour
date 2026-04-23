@@ -6,6 +6,7 @@
 
 #include "GameManager.h"
 #include "MainScene.h"
+#include "MenuScene.h"
 
 #include <cstdlib>
 #include <crtdbg.h>
@@ -20,7 +21,7 @@ int main()
 
 	pInstance->CreateWindow(1920, 1080, "Scene", 60, sf::Color::Black);
 
-	pInstance->LaunchScene<MainScene>();
+	pInstance->LaunchScene<MenuScene>();
 
 	return 0;
 }
