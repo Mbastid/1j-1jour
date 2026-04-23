@@ -13,6 +13,7 @@ T* Scene::CreateRectangle(float width, float height, const sf::Color& color, Col
 
 	sf::RectangleShape* shape = new sf::RectangleShape(sf::Vector2f(width, height));
 
+
 	Entity* entity = newEntity;
 	entity->Initialize(width, height, shape, color, collider);
 	
@@ -20,6 +21,30 @@ T* Scene::CreateRectangle(float width, float height, const sf::Color& color, Col
 
 	return newEntity;
 }
+
+template<typename T>
+T* Scene::CreateTransparentRectangle(float width, float height, const sf::Color& color, Collider* collider)
+{
+	static_assert(std::is_base_of<Entity, T>::value, "T must be derived from Entity");
+
+	T* newEntity = new T();
+
+	sf::RectangleShape* shape = new sf::RectangleShape(sf::Vector2f(width, height));
+
+
+
+	Entity* entity = newEntity;
+	entity->Initialize(width, height, shape, color, collider);
+
+	shape->setFillColor(sf::Color::Transparent);
+	shape->setOutlineColor(color);
+	shape->setOutlineThickness(2.f);
+
+	mpGameManager->mEntitiesToAdd.push_back(newEntity);
+
+	return newEntity;
+}
+
 
 template<typename T>
 T* Scene::CreateCircle(float radius, const sf::Color& color, Collider* collider)

@@ -60,7 +60,7 @@ private:
 
 	void SetDeltaTime(float deltaTime) { mDeltaTime = deltaTime; }
 
-	sf::RenderWindow* GetWindow() const { return mpWindow; }
+	
 
 public:
 	~GameManager();
@@ -82,7 +82,7 @@ public:
 	}
 
 public:
-
+	sf::RenderWindow* GetWindow() const { return mpWindow;  }
 	float GetDeltaTime() const { return mDeltaTime; }
 	Scene* GetScene() const { return mpScene; }
 	Camera* GetCamera() const 

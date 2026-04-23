@@ -13,7 +13,7 @@
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
-    <ProjectGuid>{91E2451C-DDDA-4F11-9636-18D37D50F840}</ProjectGuid>
+    <ProjectGuid>{E7D78E8C-6CE7-48E4-88DC-471DFEEEDC2F}</ProjectGuid>
     <RootNamespace>LightEngine</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>

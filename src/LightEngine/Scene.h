@@ -28,6 +28,9 @@ public:
 	T* CreateRectangle(float width, float height, const sf::Color& color, Collider* collider);
 
 	template<typename T>
+	T* CreateTransparentRectangle(float width, float height, const sf::Color& color, Collider* collider);
+
+	template<typename T>
 	T* CreateCircle(float radius, const sf::Color& color, Collider* collider);
 
 	template<typename T>

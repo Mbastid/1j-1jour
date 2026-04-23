@@ -2,15 +2,15 @@
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
     <ItemGroup>
         <Filter Include="header">
-            <UniqueIdentifier>{A2A0FF4E-22C0-4E6C-B47D-C01036693C01}</UniqueIdentifier>
+            <UniqueIdentifier>{5BBB2888-5649-418C-9246-CC2CBD023FCB}</UniqueIdentifier>
             <Extensions>h;hpp</Extensions>
         </Filter>
         <Filter Include="resource">
-            <UniqueIdentifier>{A5B585EE-4F01-4E9D-AD2F-BAC9967F2380}</UniqueIdentifier>
+            <UniqueIdentifier>{954A794A-2930-41CC-B2BB-FCD2C8636290}</UniqueIdentifier>
             <Extensions>hlsl;jpg;jpeg;png;wav;mp3;ico;dds;rc;obj</Extensions>
         </Filter>
         <Filter Include="source">
-            <UniqueIdentifier>{F6E41FB9-8E61-4264-ADE5-74C1F5E86D04}</UniqueIdentifier>
+            <UniqueIdentifier>{5CE6545D-CA5A-441D-BE74-DE8AAC0D2810}</UniqueIdentifier>
             <Extensions>cpp;c</Extensions>
         </Filter>
     </ItemGroup>
