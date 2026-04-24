@@ -13,7 +13,7 @@
     <PropertyGroup Label="Globals">
         <VCProjectVersion>17.0</VCProjectVersion>
         <Keyword>Win32Proj</Keyword>
-        <ProjectGuid>{D814E2D2-B081-4552-9D43-865407ACC951}</ProjectGuid>
+        <ProjectGuid>{2504CAE8-4CBB-42C4-AC7F-921BAE6ACB16}</ProjectGuid>
         <RootNamespace>Dodge_the_squares</RootNamespace>
         <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
     </PropertyGroup>

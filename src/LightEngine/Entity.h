@@ -98,13 +98,14 @@ public:
 
 	template<typename T>
 	T* CreateSprite(float width, float height, const char* texturePath, Collider* collider = nullptr);
-
-protected:
-    Entity() = default;
+	
 	~Entity() {
 		delete mCollider;
 		delete mDrawable;
 	}
+protected:
+    Entity() = default;
+	
 
 	virtual void Update();
 

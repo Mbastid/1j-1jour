@@ -5,7 +5,8 @@
         "EndlessRun.prj",
         "LightEngine.prj",
         "Dodge_the_squares.prj",
-        "clicker.prj"
+        "clicker.prj",
+        "Find_a_way.prj"
     ],
     "solution_name": "1jeu-1jour",
     "version": "16",
