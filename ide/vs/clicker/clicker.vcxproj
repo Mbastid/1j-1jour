@@ -13,7 +13,7 @@
     <PropertyGroup Label="Globals">
         <VCProjectVersion>17.0</VCProjectVersion>
         <Keyword>Win32Proj</Keyword>
-        <ProjectGuid>{2AE6F2AE-CFD6-4C25-90E6-2922329029C8}</ProjectGuid>
+        <ProjectGuid>{E3A585A4-3EBA-46F3-8918-46ADC51988DF}</ProjectGuid>
         <RootNamespace>clicker</RootNamespace>
         <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
     </PropertyGroup>

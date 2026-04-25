@@ -16,7 +16,14 @@ private:
 	Entity* Ground2;
 	Entity* Ground3;
 
-	std::vector<Entity> m_Ennemies;
+	Entity* Stairs;
+	Entity* Stairs2;
+	Entity* Stairs3;
+	Entity* Stairs4;
+	Entity* Stairs5;
+	Entity* Stairs6;
+	Entity* Stairs7;
+
 
 	GameManager* Gmanager;
 	sf::RenderWindow* m_window;

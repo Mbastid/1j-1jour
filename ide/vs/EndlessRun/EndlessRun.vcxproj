@@ -13,7 +13,7 @@
     <PropertyGroup Label="Globals">
         <VCProjectVersion>17.0</VCProjectVersion>
         <Keyword>Win32Proj</Keyword>
-        <ProjectGuid>{A6749FF6-A178-4B9D-8353-4B2FB67AA7D9}</ProjectGuid>
+        <ProjectGuid>{5351A9A8-E8A0-45E5-AA46-1C99150AAEF1}</ProjectGuid>
         <RootNamespace>EndlessRun</RootNamespace>
         <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
     </PropertyGroup>

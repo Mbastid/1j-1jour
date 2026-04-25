@@ -2,19 +2,31 @@
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
     <ItemGroup>
         <Filter Include="header">
-            <UniqueIdentifier>{F175F84A-89E6-4705-8ECD-7A41B9E0186C}</UniqueIdentifier>
+            <UniqueIdentifier>{BDA9E5E3-6EF5-45DE-92C9-0B59EB91F643}</UniqueIdentifier>
             <Extensions>h;hpp</Extensions>
         </Filter>
         <Filter Include="resource">
-            <UniqueIdentifier>{9AAA91E1-F8A2-4EE8-9571-99964B6424F0}</UniqueIdentifier>
+            <UniqueIdentifier>{0AB7122C-2837-48F3-B06A-AAEA9CBCB87F}</UniqueIdentifier>
             <Extensions>hlsl;jpg;jpeg;png;wav;mp3;ico;dds;rc;obj</Extensions>
         </Filter>
         <Filter Include="source">
-            <UniqueIdentifier>{D6355B35-1BAB-46B5-9AA0-1E378122C9DF}</UniqueIdentifier>
+            <UniqueIdentifier>{E77B3472-B341-453A-89E9-9D7105BBBDA1}</UniqueIdentifier>
             <Extensions>cpp;c</Extensions>
         </Filter>
     </ItemGroup>
     <ItemGroup>
+        <ClCompile Include="..\..\..\src\Find_a_way\CityScene.cpp">
+            <Filter>source</Filter>
+        </ClCompile>
+        <ClCompile Include="..\..\..\src\Find_a_way\EndScene.cpp">
+            <Filter>source</Filter>
+        </ClCompile>
+        <ClCompile Include="..\..\..\src\Find_a_way\ForestScene.cpp">
+            <Filter>source</Filter>
+        </ClCompile>
+        <ClCompile Include="..\..\..\src\Find_a_way\JungleScene.cpp">
+            <Filter>source</Filter>
+        </ClCompile>
         <ClCompile Include="..\..\..\src\Find_a_way\main.cpp">
             <Filter>source</Filter>
         </ClCompile>
@@ -27,6 +39,21 @@
         <ClCompile Include="..\..\..\src\Find_a_way\Player.cpp">
             <Filter>source</Filter>
         </ClCompile>
+        <ClCompile Include="..\..\..\src\Find_a_way\SeaScene.cpp">
+            <Filter>source</Filter>
+        </ClCompile>
+        <ClInclude Include="..\..\..\src\Find_a_way\CityScene.h">
+            <Filter>header</Filter>
+        </ClInclude>
+        <ClInclude Include="..\..\..\src\Find_a_way\EndScene.h">
+            <Filter>header</Filter>
+        </ClInclude>
+        <ClInclude Include="..\..\..\src\Find_a_way\ForestScene.h">
+            <Filter>header</Filter>
+        </ClInclude>
+        <ClInclude Include="..\..\..\src\Find_a_way\JungleScene.h">
+            <Filter>header</Filter>
+        </ClInclude>
         <ClInclude Include="..\..\..\src\Find_a_way\main.h">
             <Filter>header</Filter>
         </ClInclude>
@@ -40,6 +67,9 @@
             <Filter>header</Filter>
         </ClInclude>
         <ClInclude Include="..\..\..\src\Find_a_way\resource.h">
+            <Filter>header</Filter>
+        </ClInclude>
+        <ClInclude Include="..\..\..\src\Find_a_way\SeaScene.h">
             <Filter>header</Filter>
         </ClInclude>
         <None Include="..\..\..\src\Find_a_way\app.ico">
