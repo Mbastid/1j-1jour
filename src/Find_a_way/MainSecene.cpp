@@ -13,15 +13,15 @@
 
 void MainScene::OnInitialize()
 {
-	Background = CreateSprite<Entity>(GetWindowWidth(), GetWindowHeight() , "../../../res/Assets/an orange city.png", nullptr);
-	Ground = CreateTransparentRectangle<Entity>(600, 50, sf::Color::Transparent, new AABBCollider(600, 50));
-	Ground2 = CreateTransparentRectangle<Entity>(550, 50, sf::Color::Transparent, new AABBCollider(550, 50));
-	Ground3 = CreateTransparentRectangle<Entity>(470, 50, sf::Color::Transparent, new AABBCollider(470, 50));
+	Background = CreateSprite<Entity>(GetWindowWidth(), GetWindowHeight() , "../../../res/Assets/postapopng.png", nullptr);
+	Ground = CreateTransparentRectangle<Entity>(1920, 50, sf::Color::Red, new AABBCollider(1920, 50));
+	Ground2 = CreateTransparentRectangle<Entity>(525, 100, sf::Color::Red, new AABBCollider(525, 100));
+	Ground3 = CreateTransparentRectangle<Entity>(150, 125, sf::Color::Red, new AABBCollider(150, 125));
 
-	Ground->SetPosition(300,835);
-	Ground2->SetPosition(1000, 690);
-	Ground3->SetPosition(1675, 690);
-
+	Ground->SetPosition(GetWindowWidth()/2, 1100);
+	Ground2->SetPosition(985, 770);
+	Ground3->SetPosition(1325, 630);
+	
 	Ground->SetRigidBody(true);
 	Ground2->SetRigidBody(true);
 	Ground3->SetRigidBody(true);
@@ -30,45 +30,53 @@ void MainScene::OnInitialize()
 	Ground2->SetStatic(true);
 	Ground3->SetStatic(true);
 
+	Wall = CreateTransparentRectangle<Entity>(250, 110, sf::Color::Red, new AABBCollider(250, 110));
+	Wall2 = CreateTransparentRectangle<Entity>(1500, 50, sf::Color::Red, new AABBCollider(1500, 50));
+	Wall3 = CreateTransparentRectangle<Entity>(600, 125, sf::Color::Red, new AABBCollider(600, 125));
+	Wall4 = CreateTransparentRectangle<Entity>(200, 125, sf::Color::Red, new AABBCollider(200, 125));
+	Wall5 = CreateTransparentRectangle<Entity>(400, 200, sf::Color::Red, new AABBCollider(400, 200));
+	Wall6 = CreateTransparentRectangle<Entity>(400, 150, sf::Color::Red, new AABBCollider(400, 150));
+	Wall7 = CreateTransparentRectangle<Entity>(150, 200, sf::Color::Red, new AABBCollider(20, 10));
 
-	Stairs = CreateTransparentRectangle<Entity>(30, 15, sf::Color::Transparent, new AABBCollider(30, 15));
-	Stairs2 = CreateTransparentRectangle<Entity>(30, 15, sf::Color::Transparent, new AABBCollider(30, 15));
-	Stairs3 = CreateTransparentRectangle<Entity>(30, 15, sf::Color::Transparent, new AABBCollider(30, 15));
-	Stairs4 = CreateTransparentRectangle<Entity>(30, 15, sf::Color::Transparent, new AABBCollider(30, 15));
-	Stairs5 = CreateTransparentRectangle<Entity>(30, 15, sf::Color::Transparent, new AABBCollider(30, 15));
-	Stairs6 = CreateTransparentRectangle<Entity>(30, 15, sf::Color::Transparent, new AABBCollider(30, 15));
-	Stairs7 = CreateTransparentRectangle<Entity>(20, 10, sf::Color::Transparent, new AABBCollider(20, 10));
+	Wall->SetPosition(170, 520);
+	Wall2->SetPosition(750, 25);
+	Wall3->SetPosition(1150, 110);
+	Wall4->SetPosition(1750, 300);
+	Wall5->SetPosition(200, 980);
+	Wall6->SetPosition(1750, 1030); 
+	Wall7->SetPosition(1825, 875);
 
-	Stairs->SetPosition(545, 795);
-	Stairs2->SetPosition(575, 775);
-	Stairs3->SetPosition(605, 755);
-	Stairs4->SetPosition(630, 735);
-	Stairs5->SetPosition(660, 715);
-	Stairs6->SetPosition(690, 695); 
-	Stairs7->SetPosition(710, 680);
+	Wall->SetRigidBody(true);
+	Wall2->SetRigidBody(true);
+	Wall3->SetRigidBody(true);
+	Wall4->SetRigidBody(true);
+	Wall5->SetRigidBody(true);
+	Wall6->SetRigidBody(true);
+	Wall7->SetRigidBody(true);
 
-	Stairs->SetRigidBody(true);
-	Stairs2->SetRigidBody(true);
-	Stairs3->SetRigidBody(true);
-	Stairs4->SetRigidBody(true);
-	Stairs5->SetRigidBody(true);
-	Stairs6->SetRigidBody(true);
-	Stairs7->SetRigidBody(true);
+	Wall->SetStatic(true);
+	Wall2->SetStatic(true);
+	Wall3->SetStatic(true);
+	Wall4->SetStatic(true);
+	Wall5->SetStatic(true);
+	Wall6->SetStatic(true);
+	Wall7->SetStatic(true);
 
-	Stairs->SetStatic(true);
-	Stairs2->SetStatic(true);
-	Stairs3->SetStatic(true);
-	Stairs4->SetStatic(true);
-	Stairs5->SetStatic(true);
-	Stairs6->SetStatic(true);
-	Stairs7->SetStatic(true);
+	Border = CreateTransparentRectangle<Entity>(10, 1080, sf::Color::Transparent, new AABBCollider(10, 1080));
+	Border2 = CreateTransparentRectangle<Entity>(10, 1080, sf::Color::Transparent, new AABBCollider(10, 1080));
 
+	Border->SetPosition(-5, GetWindowHeight()/2);
+	Border2->SetPosition(1085, GetWindowHeight() / 2);
 
-	m_Player = CreateTransparentRectangle<Player>(50, 50, sf::Color::Green, new AABBCollider(50, 50));
+	Border->SetRigidBody(true);
+	Border->SetRigidBody(true);
+
+	Border->SetStatic(true);
+	Border2->SetStatic(true);
+
+	m_Player = CreateTransparentRectangle<Player>(20, 20, sf::Color::Green, new AABBCollider(20, 20));
 	m_Player->SetPosition(GetWindowWidth() / 2, GetWindowHeight() / 2);
 	m_Player->SetRigidBody(true);
-	m_Player->SetGravityStrength(3000.f);
-	m_Player->SetJumpStrength(1000.f);
 
 }
 
@@ -86,7 +94,7 @@ void MainScene::OnEvent(const sf::Event& event)
 			m_Player->SetDirection(0, m_Player->GetPosition().y, 0);
 		}
 
-		if (event.key.code == sf::Keyboard::Q || m_Player->GetPosition().x < 25)
+		if (event.key.code == sf::Keyboard::Q)
 		{
 			m_Player->SetSpeed(0);
 			m_Player->SetDirection(0, m_Player->GetPosition().y, 0);
@@ -103,11 +111,8 @@ void MainScene::OnEvent(const sf::Event& event)
 			m_Player->SetSpeed(0);
 			m_Player->SetDirection(m_Player->GetPosition().x, 0, 0);
 		}
-		if (event.key.code == sf::Keyboard::Space)
-		{
-			m_Player->Jump();
+	
 
-		}
 	}
 }
 

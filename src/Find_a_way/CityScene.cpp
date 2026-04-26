@@ -64,7 +64,7 @@ void CityScene::OnEvent(const sf::Event& event)
 		}
 		if (event.key.code == sf::Keyboard::Space)
 		{
-			m_Player->Jump();
+			
 
 		}
 	}

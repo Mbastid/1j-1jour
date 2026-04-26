@@ -15,6 +15,18 @@ void Player::OnCollision(Entity* pOther, CollidingSide collidingSide)
 {
 	if (collidingSide == Bottom)
 	{
-		mYVelocity = 0.f;
+		SetDirection(GetPosition().x, 0);
+	}
+	if (collidingSide == Top) 
+	{
+		SetDirection(GetPosition().x, 0);
+	}
+	if (collidingSide == Right)
+	{
+		SetDirection(0, GetPosition().y);
+	}
+	if (collidingSide == Left)
+	{
+		SetDirection(0, GetPosition().y);
 	}
 }

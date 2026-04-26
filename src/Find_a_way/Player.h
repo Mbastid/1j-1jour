@@ -1,7 +1,7 @@
 #pragma once
-#include "GravityEntity.h"
+#include "Entity.h"
 
-class Player : public GravityEntity
+class Player : public Entity
 {
 public:
 

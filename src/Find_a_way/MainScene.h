@@ -16,13 +16,17 @@ private:
 	Entity* Ground2;
 	Entity* Ground3;
 
-	Entity* Stairs;
-	Entity* Stairs2;
-	Entity* Stairs3;
-	Entity* Stairs4;
-	Entity* Stairs5;
-	Entity* Stairs6;
-	Entity* Stairs7;
+	Entity* Wall;
+	Entity* Wall2;
+	Entity* Wall3;
+	Entity* Wall4;
+	Entity* Wall5;
+	Entity* Wall6;
+	Entity* Wall7;
+
+	Entity* Border;
+	Entity* Border2;
+
 
 
 	GameManager* Gmanager;
