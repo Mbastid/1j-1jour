@@ -57,18 +57,18 @@ void ShopScene::OnUpdate()
 
 	if (DamageUpgradeButton->GetShape()->getGlobalBounds().contains(sf::Mouse::getPosition().x, sf::Mouse::getPosition().y))
 	{
-		Debug::DrawText(GetWindowWidth() / 2, GetWindowHeight() / 2, "Amélioration d'attaque : Damage + 1 | couts : 5 coins", sf::Color::Red);
+		Debug::DrawText(GetWindowWidth() / 2, GetWindowHeight() / 2, "Amélioration d'attaque : Damage + 1 | couts : 5 coins", sf::Color::Transparent);
 	}
 
 	if (LifeUpgradeButton->GetShape()->getGlobalBounds().contains(sf::Mouse::getPosition().x, sf::Mouse::getPosition().y))
 	{
-		Debug::DrawText(GetWindowWidth() / 2, GetWindowHeight() / 2 + 100, "Amélioration de vie : vie + 2 | couts : 5 coins", sf::Color::Red);
+		Debug::DrawText(GetWindowWidth() / 2, GetWindowHeight() / 2 + 100, "Amélioration de vie : vie + 2 | couts : 5 coins", sf::Color::Transparent);
 	}
 
 
 	if (PlayButton->GetShape()->getGlobalBounds().contains(sf::Mouse::getPosition().x, sf::Mouse::getPosition().y))
 	{
-		Debug::DrawText(10.f, GetWindowHeight() / 2, "Jouer : ", sf::Color::Red);
+		Debug::DrawText(10.f, GetWindowHeight() / 2, "Jouer : ", sf::Color::Transparent);
 	}
 }
 

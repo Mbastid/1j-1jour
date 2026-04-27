@@ -81,7 +81,7 @@ void MainScene::OnUpdate()
 
 
 		
-		Ennemy_Square* ennemy = CreateRectangle<Ennemy_Square>(50.f, 50.f, sf::Color::Red, new AABBCollider(50.f, 50.f));
+		Ennemy_Square* ennemy = CreateRectangle<Ennemy_Square>(50.f, 50.f, sf::Color::Transparent, new AABBCollider(50.f, 50.f));
 		ennemy->SetPosition(randomX, randomY);
 		ennemy->SetLife(50);
 		ennemy->SetDirection(randomDirectionX, randomDirectionY, 100.f);

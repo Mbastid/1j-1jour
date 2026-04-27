@@ -2,6 +2,7 @@
 #include "Scene.h"
 #include "Player.h"
 #include "Entity.h"
+#include "Camera.h"
 
 class GameManager;
 
@@ -27,7 +28,7 @@ private:
 	Entity* Border;
 	Entity* Border2;
 
-
+	Entity* Fog;
 
 	GameManager* Gmanager;
 	sf::RenderWindow* m_window;

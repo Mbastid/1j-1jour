@@ -149,7 +149,7 @@ void MainScene::OnUpdate()
 	
 	if (m_Player->GetLife() <= 0) 
 	{
-		Debug::DrawText(GetWindowWidth()/2, GetWindowHeight()/2, "GAME OVER", sf::Color::Red);
+		Debug::DrawText(GetWindowWidth()/2, GetWindowHeight()/2, "GAME OVER", sf::Color::Transparent);
 
 		//RestartCooldown += GetDeltaTime();
 

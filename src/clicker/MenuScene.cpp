@@ -48,12 +48,12 @@ void MenuScene::OnUpdate()
 
 	if (PlayButton->GetShape()->getGlobalBounds().contains(sf::Mouse::getPosition().x, sf::Mouse::getPosition().y))
 	{
-		Debug::DrawText(GetWindowWidth() / 2, GetWindowHeight() / 2, "Jouer", sf::Color::Red);
+		Debug::DrawText(GetWindowWidth() / 2, GetWindowHeight() / 2, "Jouer", sf::Color::Transparent);
 	}
 
 	if (ShopButton->GetShape()->getGlobalBounds().contains(sf::Mouse::getPosition().x, sf::Mouse::getPosition().y))
 	{
-		Debug::DrawText(GetWindowWidth() / 2, GetWindowHeight() / 2 +100, "Shop", sf::Color::Red);
+		Debug::DrawText(GetWindowWidth() / 2, GetWindowHeight() / 2 +100, "Shop", sf::Color::Transparent);
 	}
 }
 
